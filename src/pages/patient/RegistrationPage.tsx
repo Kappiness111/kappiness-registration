@@ -229,7 +229,7 @@ export default function RegistrationPage({ form, setForm, termsAcceptedAt, onSub
                 <li key={u}>{u}</li>
               ))}
             </ol>
-            <p className="mt-3 text-[14px] text-stone">Fees: ₹1800 per session; ₹500 extra for each 30 minutes beyond an hour.</p>
+            <p className="mt-3 text-[14px] text-stone">Fees: ₹1500 per session; ₹500 extra for each 30 minutes beyond an hour.</p>
             <button type="button" onClick={onReviewTerms} className="-mb-2 min-h-11 cursor-pointer text-[14px] text-stone underline underline-offset-4 hover:text-charcoal">
               Read the terms again
             </button>

@@ -11,7 +11,7 @@
  * the exact wording that patient accepted.
  */
 
-export const CONSENT_VERSION = 'KAP-CONSENT-2026-01';
+export const CONSENT_VERSION = 'KAP-CONSENT-2026-02'; // -02: session fee ₹1800 → ₹1500
 
 export const CONSENT_TEXT = {
   therapy: {
@@ -32,7 +32,7 @@ export const CONSENT_TEXT = {
   fees: {
     title: 'Session Fees Agreement',
     items: [
-      'Standard Fee per Session is ₹1800/-.',
+      'Standard Fee per Session is ₹1500/-.',
       'If the session time exceeds 1 hour, an additional charge of ₹500 per 30 minutes will apply.',
     ],
   },
