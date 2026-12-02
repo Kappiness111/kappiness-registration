@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { CircleAlert, Mail, Phone, X } from 'lucide-react';
+import { CircleAlert, Download, Mail, Phone, X } from 'lucide-react';
 import { referralLabel } from '@shared/registration.ts';
 import { getSupabase, type RegistrationRow } from '../../lib/supabase';
 import { formatDate, formatDateTime } from '../../lib/format';
 import { consentGivenBy } from '../../lib/exporters';
-import { Badge, Initials } from './ui';
+import { ABtn, Badge, Initials } from './ui';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -34,6 +34,7 @@ export default function RegistrationDetail({
   const ref = useRef<HTMLDialogElement>(null);
   const [row, setRow] = useState<RegistrationRow | null>(null);
   const [error, setError] = useState('');
+  const [pdfBusy, setPdfBusy] = useState(false);
 
   useEffect(() => {
     const d = ref.current;
@@ -105,6 +106,25 @@ export default function RegistrationDetail({
             </div>
             {row && (
               <div className="mt-4 flex flex-wrap gap-2">
+                <ABtn
+                  variant="solid"
+                  icon={Download}
+                  disabled={pdfBusy}
+                  onClick={async () => {
+                    setPdfBusy(true);
+                    setError('');
+                    try {
+                      const { downloadRegistrationPdf } = await import('../../lib/registrationPdf');
+                      await downloadRegistrationPdf(row);
+                    } catch {
+                      setError('Could not create the PDF. Please try again.');
+                    } finally {
+                      setPdfBusy(false);
+                    }
+                  }}
+                >
+                  {pdfBusy ? 'Preparing…' : 'Download PDF'}
+                </ABtn>
                 <a href={`tel:${row.mobile_phone}`} className="inline-flex h-10 items-center gap-2 rounded-lg border border-rule px-3.5 text-[14px] font-medium hover:bg-crema">
                   <Phone className="size-4" aria-hidden="true" /> Call
                 </a>
