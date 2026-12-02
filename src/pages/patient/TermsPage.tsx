@@ -48,7 +48,7 @@ export default function TermsPage({ agreed, onAgreedChange, onContinue }: Props)
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-rule p-4">
               <p className="text-[14px] text-muted">Per session</p>
-              <p className="mt-1 text-[30px] font-semibold leading-none text-ink">₹1,800</p>
+              <p className="mt-1 text-[30px] font-semibold leading-none text-ink">₹1,500</p>
             </div>
             <div className="rounded-xl border border-rule p-4">
               <p className="text-[14px] text-muted">Each extra 30 min after 1 hour</p>
