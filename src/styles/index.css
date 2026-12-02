@@ -165,38 +165,6 @@
   }
 }
 
-/* ---- Save as PDF (staff dashboard) ---- */
-#print-root {
-  display: none;
-}
-@media print {
-  body > #root {
-    display: none !important;
-  }
-  #print-root {
-    display: block !important;
-    background: #fff;
-    color: #000;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  #print-root.print-landscape {
-    page: wide;
-  }
-  html,
-  body {
-    background: #fff !important;
-  }
-}
-@page {
-  size: A4 portrait;
-  margin: 14mm;
-}
-@page wide {
-  size: A4 landscape;
-  margin: 12mm;
-}
-
 /* staff area: registration side panel */
 dialog.drawer[open] {
   animation: drawer-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);

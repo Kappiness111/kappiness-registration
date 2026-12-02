@@ -6,7 +6,6 @@ import {
   CircleAlert,
   Download,
   FileSpreadsheet,
-  FileText,
   LogOut,
   RefreshCw,
   Search,
@@ -17,9 +16,8 @@ import { Wordmark } from '../../components/Brand';
 import { useStaff } from '../../hooks/useStaffSession';
 import { getSupabase, type RegistrationListRow, type RegistrationRow } from '../../lib/supabase';
 import { formatDate, formatDateTime } from '../../lib/format';
-import { downloadCsv, downloadXlsx, exportFileName } from '../../lib/exporters';
+import { downloadCsv, downloadXlsx } from '../../lib/exporters';
 import { referralLabel, todayInZone } from '@shared/registration.ts';
-import { ListPrint, RegistrationPrint, usePrint } from './PrintSheets';
 import RegistrationDetail from './RegistrationDetail';
 import { ABtn, Badge, Initials } from './ui';
 
@@ -87,7 +85,6 @@ export default function AdminDashboard() {
   const [exporting, setExporting] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const exportRef = useRef<HTMLDivElement>(null);
-  const { print, portal: printPortal } = usePrint();
 
   const { from, to } = rangeDates(range, custom);
 
@@ -144,7 +141,7 @@ export default function AdminDashboard() {
   }, [load]);
 
   /** Bulk exports go through export_registrations: admin-only and audit-logged in the database. */
-  const runExport = async (kind: 'xlsx' | 'pdf' | 'csv') => {
+  const runExport = async (kind: 'xlsx' | 'csv') => {
     setExportOpen(false);
     setExporting(true);
     setError('');
@@ -156,12 +153,7 @@ export default function AdminDashboard() {
     const all = data as RegistrationRow[];
     try {
       if (kind === 'csv') downloadCsv(all);
-      else if (kind === 'xlsx') await downloadXlsx(all);
-      else {
-        const label = RANGES.find((r) => r.id === range)?.label ?? '';
-        const rangeLabel = from || to ? `${from ? formatDate(from) : 'Start'} – ${to ? formatDate(to) : 'today'}` : label;
-        print(<ListPrint rows={all} rangeLabel={rangeLabel} />, { title: exportFileName('pdf').replace(/\.pdf$/, ''), landscape: true });
-      }
+      else await downloadXlsx(all);
     } catch {
       setError('Could not create the file. Please try again.');
     } finally {
@@ -246,7 +238,6 @@ export default function AdminDashboard() {
                       {(
                         [
                           ['xlsx', FileSpreadsheet, 'Excel (.xlsx)', 'Opens in Excel or Google Sheets'],
-                          ['pdf', FileText, 'PDF', 'Printable list, landscape'],
                           ['csv', Table2, 'CSV', 'Plain comma-separated file'],
                         ] as const
                       ).map(([kind, Icon, label, hint]) => (
@@ -495,9 +486,7 @@ export default function AdminDashboard() {
       <RegistrationDetail
         id={openId}
         onClose={() => setOpenId(null)}
-        onPrint={(row) => print(<RegistrationPrint r={row} />, { title: `Kappiness ${row.registration_id}` })}
       />
-      {printPortal}
     </div>
   );
 }

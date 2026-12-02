@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { CircleAlert, Mail, Phone, Printer, X } from 'lucide-react';
+import { CircleAlert, Mail, Phone, X } from 'lucide-react';
 import { referralLabel } from '@shared/registration.ts';
 import { getSupabase, type RegistrationRow } from '../../lib/supabase';
 import { formatDate, formatDateTime } from '../../lib/format';
 import { consentGivenBy } from '../../lib/exporters';
-import { ABtn, Badge, Initials } from './ui';
+import { Badge, Initials } from './ui';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -27,11 +27,9 @@ function Item({ label, children, wide }: { label: string; children: ReactNode; w
 export default function RegistrationDetail({
   id,
   onClose,
-  onPrint,
 }: {
   id: string | null;
   onClose: () => void;
-  onPrint: (row: RegistrationRow) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [row, setRow] = useState<RegistrationRow | null>(null);
@@ -107,9 +105,6 @@ export default function RegistrationDetail({
             </div>
             {row && (
               <div className="mt-4 flex flex-wrap gap-2">
-                <ABtn variant="solid" icon={Printer} onClick={() => onPrint(row)}>
-                  Download PDF
-                </ABtn>
                 <a href={`tel:${row.mobile_phone}`} className="inline-flex h-10 items-center gap-2 rounded-lg border border-rule px-3.5 text-[14px] font-medium hover:bg-crema">
                   <Phone className="size-4" aria-hidden="true" /> Call
                 </a>

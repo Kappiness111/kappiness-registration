@@ -1,6 +1,6 @@
 /**
  * Export registrations (admin dashboard). One column definition shared by
- * CSV, Excel and the printable list, so every format has the same fields.
+ * CSV and Excel exports, so every format has the same fields.
  */
 import { referralLabel } from '@shared/registration.ts';
 import type { RegistrationRow } from './supabase';
